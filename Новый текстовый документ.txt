@@ -1,0 +1,9 @@
+python manage.py startapp main создание приложения
+python manage.py runserver запуск
+python manage.py migrate которая отвечает за применение и отмену миграции.
+python manage.py makemigrations которая отвечает за создание новых миграций на основе изменений, которые вы внесли в свои модели.
+
+
+
+логин: iska
+пароль: 123456

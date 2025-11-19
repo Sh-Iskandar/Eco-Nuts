@@ -1,0 +1,304 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Nuts</title>
+    <link rel="icon" type="image/x-icon" href="../../static/main/img/log.ico">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="../../static/main/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="../../static/main/js/index.js"></script>
+    {% csrf_token %}
+</head>
+
+<header class="menu">
+    <ul>
+        <li><a href="Discount.html ">Товари со скидкой</a></li>
+        <li><a href="Payment-delivery.html">Оплата и доставка</a></li>
+        <li><a href="Return-Exchange.html">Возврать и обмень</a></li>
+        <li><a href="Wholesale.html">Товари оптом</a></li>
+        <li><a href="Contacts.html">Контакты</a></li>
+        <li><a href="Review.html">Отзывы о нас</a></li>
+        <li><a href="{% url 'admin:index' %}">Админ панел</a></li>
+ 
+    </ul>
+</header>
+
+
+<header>
+    <ul class="pod_menu">
+        <li class="logo">
+            <a href="">
+                <img src="../../static/main/img/log.png" width="100" height="100" alt="Логотип">
+            </a>
+        </li>
+
+        <li>
+            <h5>Ваш город: <br>
+                <a id="moscow" href="#moscow">Москва</a>
+            </h5>
+        </li>
+
+        <form action="{% url 'home' %}" method="GET">
+            <input type="search" placeholder="Искать здесь..." name="query">
+            <button type="submit">Найти</button>
+        </form>
+        <a href="basket" target="_self"><img src="../../static/main/img/basket.png" width="30" height="30"> Корзина</a>
+        <li><a href="#" target="_self" id="openSignIn">Войти</a> <br>
+        <a href="#" target="_self" id="openModalLink">Регистрация</a></li>
+
+    </ul>
+</header>
+
+<body>
+
+    <aside>
+        <ul id="cat-list">
+            <a href="{% url 'home' %}" target="_self">
+                <li><i class="bi bi-house-door"></i></i> Главная</li>
+            </a>
+
+            {% for el in cat%}
+            <a href="/" class="category-link" data-category="{{ el.name }}" target="_self">
+                <li><img src="../../static/main/img/ico_nuts.png" width="30" height="30"> {{el.name}}</li>
+            </a>
+            {% endfor %}
+
+            <div class="categories">
+                <ul>
+                    {% for cat in categories %}
+                        <li>
+                            <a href="?category={{ cat.slug }}">{{ cat.name }}</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+        </ul>
+    </aside>
+
+    <main>
+        <div id="modalContainer"></div>
+        <div id="modalSignIn"></div>
+
+        <div class="faetures" id="goods-list">
+            <h1>Орехи сухофрукты специи</h1>
+            <ul>
+                {% for el in goods %}
+                     <a href="{% url 'product' el.slug %}" target="_self">
+                        {% if el.image %}
+                            <img class="img" src="{{ el.image.url }}" width="165" height="165" alt="{{el.name}}">
+                        {% else %}
+                            <img class="img" src="../../static/main/img/not_found.png" width="165" height="165" alt=" ">
+                        {% endif %}
+
+                         {% if el.discount  %}
+                            <p><s>{{el.price}}</s>₽</p>
+                            <p><strong>{{el.sell_price}}</strong>₽</p>
+                        {% else %}
+                            <p>Цена: {{el.price}}</p>
+                        {% endif %}
+
+                        <div class="underline">
+                            <p >{{ el.name }}</p>
+                        </div>
+                        
+                        <p>id:{{ el.display_id }}</p>
+
+                        <button onclick="addToCart(this)">В корзину</button> 
+                    </a>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+        <div class="pagination-container">
+            <div class="pagination"> 
+ 
+            {% for page in goods.paginator.page_range %}
+                <a href="{% url "home_paginated" page=page %}">{{page}}</a>
+            {% endfor %}
+
+            </div>
+        </div>
+
+        <div id="cart">
+            <h2>Ваша корзина</h2>
+            <ul id="cart-items"></ul>
+            <p id="total">Итого: $0.00</p>
+        </div>
+
+        {% for item in queryset %}
+        <p>{{ item.name }} - {{ item.description }}</p>
+        {% endfor %}
+    </main>
+
+    <footer class="footer">
+        <div class="item-footer1">
+            <a href="index.html">
+                <img src="../../static/main/img/log-ch.png" width="150" height="150" alt="log-ch">
+            </a>
+        </div>
+
+        <div class="item-footer2">
+            <ul>
+                <li><a href="#">
+                        <h5>Акции</h5>
+                    </a></li>
+                <li><a href="#">
+                        <h5>Оплата и доставка</h5>
+                    </a></li>
+                <li><a href="#">
+                        <h5>Возврат и обмен</h5>
+                    </a></li>
+                <li><a href="#">
+                        <h5>Товары оптом</h5>
+                    </a></li>
+                <li><a href="#">
+                        <h5>Контакты</h5>
+                    </a></li>
+                <li><a href="#">
+                        <h5>Отзывы о нас</h5>
+                    </a></li>
+                <li><a href="#">
+                        <h5>Политика конфиденциальности | Приватная информация</h5>
+                    </a></li>
+                <li><a href="#">
+                        <h5>Личный кабинет</h5>
+                    </a></li>
+                <li><a href="#">
+                        <h5>Отзывы о нас</h5>
+                    </a></li>
+                <li><a href="#">
+                        <h5>Гарантия лучшей цены</h5>
+                    </a></li>
+            </ul>
+        </div>
+
+        <div class="item-footer3">
+            <h3>Контактная информация</h3>
+            <p>Телефон: <a href="tel:+79520990007">+7 (952) 099-00-07</a><br>
+                <span>Адрес: <a href="https://www.google.com/maps?q=г.Москва, 1-я Синичкина д3/1А"
+                        target="_blank">г.Москва, 1-я Синичкина д3/1А</a></span><br>
+                <span>Время работы: пн-пт: с 10:00 до 22:00, <br> сб-вс: с 10:00 до 19:00</span>
+            </p>
+        </div>
+    </footer>
+   
+</body>
+
+</html>
+
+
+<script>
+    $(document).ready(function () {
+        // Получение CSRF-токена из cookie
+        var csrftoken = jQuery("[name=csrfmiddlewaretoken]").val();
+
+        $('.category-link').click(function (e) {
+            e.preventDefault();
+            var categoryName = $(this).data('category');
+
+            $.ajax({
+                type: 'POST',
+                url: '{% url "home" %}',
+                data: { 'name': categoryName },
+                dataType: 'json',
+                beforeSend: function (xhr) {
+                    // Установка CSRF-токена в заголовок
+                    xhr.setRequestHeader("X-CSRFToken", csrftoken);
+                },
+                success: function (data) {
+                    var goodsList = $('#goods-list ul');
+                    goodsList.empty();
+
+                    $.each(data.goods, function (index, item) {
+                        goodsList.append('<a href="" target="_self"><img class="imgs" src="' + item.path + '" width="220" height="165" alt="nuts"><p>' + item.name + '</p></a>');
+                    });
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error:', error);
+                }
+            });
+        });
+    });
+
+
+    $(document).ready(function () {
+        $('#openModalLink').click(function (event) {
+            event.preventDefault(); // Предотвращаем переход по ссылке
+
+            // Загрузка содержимого модального окна
+            $('#modalContainer').load('registration', function () {
+                // После загрузки модального окна, покажем его
+                $('#registrationModal').show();
+
+                // При клике на кнопку закрытия скрываем модальное окно
+                $('#closeModal').click(function () {
+                    $('#registrationModal').hide();
+                });
+
+                // Закрыть модальное окно при клике вне его области
+                $(window).click(function (event) {
+                    if (event.target.id === 'registrationModal') {
+                        $('#registrationModal').hide();
+                    }
+                });
+            });
+        });
+    });
+
+
+    $(document).ready(function () {
+        // При клике на ссылку открываем модальное окно
+        $('#openSignIn').click(function (event) {
+            event.preventDefault(); // Предотвращаем переход по ссылке
+
+            // Загрузка содержимого модального окна
+            $('#modalSignIn').load('SignIn', function () {
+                // После загрузки модального окна, покажем его
+                $('#SignIn').show();
+
+                // При клике на кнопку закрытия скрываем модальное окно
+                $('#closeSignIn').click(function () {
+                    $('#SignIn').hide();
+                });
+
+                // Закрыть модальное окно при клике вне его области
+                $(window).click(function (event) {
+                    if (event.target.id === 'SignIn') {
+                        $('#SignIn').hide();
+                    }
+                });
+            });
+        });
+    });
+
+
+      function addToCart(productName, price) {
+        // Создаем новый элемент списка для товара в корзине
+        var cartItem = document.createElement("li");
+        cartItem.innerHTML = `
+            <span>${productName}</span>
+            <span>$${price.toFixed(2)}</span>
+        `;
+
+        // Добавляем элемент в список корзины
+        document.getElementById("cart-items").appendChild(cartItem);
+
+        // Обновляем общую стоимость
+        updateTotal(price);
+    }
+
+    function updateTotal(price) {
+        var totalElement = document.getElementById("total");
+        var currentTotal = parseFloat(totalElement.innerText.replace("Итого: $", ""));
+        var newTotal = currentTotal + price;
+        totalElement.innerText = "Итого: $" + newTotal.toFixed(2);
+    }
+</script>

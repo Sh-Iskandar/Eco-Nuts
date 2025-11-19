@@ -1,0 +1,483 @@
+@font-face {
+  font-family: "arkhip";
+  src: url("../fonts/arkhip.woff2") format("woff2"),
+    url("../fonts/arkhip.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+}
+
+:root {
+  --basic-black: #000000;
+  --basic-extra-dark: #242424;
+  --basic-darck: #aba9a7;
+  --basic-neutral: #e5e5e5;
+  --basic-extra-light: #f8f5f2;
+  --basic-white: #ffffff;
+  --basic-green: #159e09;
+  --basic-yellow: #fffb00;
+  --special: #663d15;
+}
+
+
+a {
+  text-decoration: none; /*подчеркивание снизу ссылок*/
+}
+
+
+
+
+body {
+  background: #2c2c2c;
+  min-width: auto;
+  font-family: "arkhip", Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: normal;
+}
+
+aside {
+  font-size: 20px;
+  float: left;
+  background: #181818;
+  width: 25%;
+  padding: 2.5%;
+  height: auto;
+  color: #fff;
+  border-right: 5px solid #4d4d4d;
+}
+
+aside ul {
+  list-style: none;
+}
+
+aside ul li {
+  color: #fff;
+  display: block;
+  margin-top: 20px;
+  transition: transform .4s;
+}
+
+aside ul li:hover,
+aside ul a :hover {
+  color: #eb5959;
+  text-decoration: none;
+  transform: scale(1.05);
+}
+
+.pod_menu a:hover {
+  color: #159e09;
+}
+
+
+                                        /*Меню*/
+/*-----------------------------------------------------------------------------------------------------*/
+.menu {
+  width: 100%;
+  display: table;
+}
+
+.menu ul {
+  display: table-row;
+}
+
+.menu li {
+  display: table-cell;
+  background: #1e69aa;
+}
+
+.menu li a {
+  display: block;
+  padding: 8px 15px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.menu :hover {
+  color: #89df00;
+}
+
+
+                                            /*Под меню*/
+/*-------------------------------------------------------------------------------------------------------*/
+
+.pod_menu {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background: #181818;
+  margin-bottom: 0%;
+}
+
+.pod_menu li {
+  margin: 0 10px;
+  color: #fff;
+}
+
+.pod_menu a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+input[type="search"] {
+  font-size: 100%;
+  height: 30px;
+  width: 300px;
+}
+
+button[type="submit"] {
+  font-size: 100%;
+  height: 30px;
+  width: 100px;
+}
+
+.logo img {
+  display: block;
+  margin: 0px auto;
+  margin-left: 10px;
+}
+
+.pod_menu { border-bottom: 2px solid rgb(0, 0, 0); }/* Параметры линии */
+
+.pod_menu :hover a { text-decoration: underline; }  /* падчеркивание под текстом*/
+
+
+                                            /*Поля*/
+/*-------------------------------------------------------------------------------------------------------*/
+
+.faetures {
+  text-align: center;
+}
+
+.underline p:hover {
+  color: #159e09;
+  text-decoration: underline; /* Подчеркивание при наведении */
+}
+
+.faetures h1 {
+  margin-top: 10px;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.faetures ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.faetures ul li {
+  text-decoration: none;
+  color: #ffffff;
+  margin: 20px;
+  text-align: center;
+}
+
+.faetures ul img {
+  display: block;
+  margin: 0 auto;
+  background-color: transparent;
+}
+
+.faetures p.price {
+  color: #ffd700; /* Цвет для цены */
+  margin: 5px 0;
+  font-weight: bold;
+}
+.faetures p {
+  margin: 5px 0;
+  padding: 0;
+  margin: 0;
+}
+
+.faetures button {
+  background-color: #e44d26;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.faetures button:hover {
+  background-color: #d6370b;
+}
+
+
+                                            /*Подвал*/
+/*-------------------------------------------------------------------------------------------------------*/
+.footer {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #663d15;
+  padding: 30px 0;
+  text-align: center; 
+}
+
+.item-footer1,
+.item-footer2,
+.item-footer3 {
+  flex: 1;
+  padding: 0 15px;
+  font-size: 10px;
+}
+
+.item-footer1 img {
+  max-width: 100%;
+}
+
+.item-footer2  ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  margin-left: -100px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.item-footer2 li {
+  margin: 5px;
+}
+
+.item-footer2 li h5 {
+  font-size: 10px;
+}
+.item-footer2 a,
+.item-footer3 a {
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.item-footer2 a:hover,
+.item-footer3 a:hover {
+  text-decoration: underline;
+}
+
+.item-footer3 {
+  text-align: left;
+}
+
+.item-footer3 h3 {
+  color: #ffffff;
+  font-size: 16px;
+}
+.item-footer3 p {
+  color: #ffffff;
+}
+
+
+/*------------------------------------Авторизация------------------------------------*/
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.modal h1 {
+  margin: 0;
+  text-transform: uppercase;
+  padding-bottom: 5px;
+  border-bottom: 3px solid #5200a5;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  margin: 0 auto;
+  background: rgba(0, 186, 255, 0.95);
+  width: 500px;
+  height: 600px;
+  padding: 20px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.82);
+}
+
+
+
+.group {
+  margin: 10px;
+  padding: 5px;
+}
+
+.modal label {
+  padding-left: 10px;
+  text-transform: uppercase;
+}
+
+.modal input {
+  margin-top: 10px;
+  height: 40px;
+  width: 400px;
+  border-radius: 20px/20px;
+  border: none;
+  padding-left: 15px;
+  font-size: 18px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.82);
+}
+
+.modal input:focus {
+  border: 2px solid #6c00ff;
+  transform: translateX(15px);
+  width: 385px;
+}
+
+.modal button {
+  cursor: pointer;
+  padding: 10px 30px;
+  height: 50px;
+  color: #fff;
+  background: #5200a5;
+  border: none;
+  text-transform: uppercase;
+  font-size: 15px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.88);
+}
+
+.modal button:hover {
+  opacity: 0.80;
+  font-weight: bold;
+  transform: scale(1.1);
+}
+
+
+/*----------------------Модальное окно для каждого продукта---------------------------------------*/
+/* Общие стили для страницы продукта */
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Стиль карточки продукта */
+.card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  margin-bottom: 20px;
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid #ddd;
+}
+
+.card-body {
+  padding: 15px;
+}
+
+.card-body h5 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.card-body p {
+  margin: 10px 0;
+  color: #666;
+}
+
+.card-body .btn {
+  background-color: #343a40;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+.card-body .btn:hover {
+  background-color: #23272b;
+  color: #fff;
+}
+
+/* Стили для изображения в модальном окне */
+.modal-content img {
+  width: 100%;
+  height: auto;
+}
+
+/* Стили для заголовков модального окна */
+.modal-header {
+  border-bottom: 1px solid #ddd;
+  padding: 15px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #333;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.btn-close:hover {
+  color: #000;
+}
+
+.close-btn {
+  position: absolute;
+  top: 40px;
+  right: 340px;
+  font-size: 2.5rem;
+  cursor: pointer;
+  color: #000000;
+}
+
+
+
+/*------------------------------------Пагинация----------------------------------- */
+.pagination {
+  display:inline-flex;
+  padding-left:  20px;
+  padding-right:  20px;
+  padding-top:  5px;
+  padding-bottom:  5px;
+
+  border-radius: 5px;
+  background-color: #f9f9f9;
+}
+
+.pagination-container{
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+
+}
+
+.pagination a {
+  margin: 0 5px;
+  padding: 10px 15px;
+  text-decoration: none;
+  font-weight: bold;
+  color: #007bff;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.pagination a:hover {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}

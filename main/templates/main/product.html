@@ -1,0 +1,52 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }}</title>
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+    <!-- Подключение Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    {% block content %}
+
+    <div class="container mt-5">
+            <span class="close-btn" onclick="window.history.back();">&times;</span>
+
+        <div class="card mb-4">
+            <div class="row">
+                <!-- Миниатюры -->
+                <div class="col-md-4">
+                    <p>ID: {{ product.display_id }}</p>
+                </div>
+                <div class="col-md-4">
+                    <!-- Увеличить изображение в модальном окне -->
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#imageModal">
+                        <img src="{{ product.image.url }}" class="img-fluid" alt="{{ product.name }}">
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <!-- Описание товара -->
+                    <div class="card-body">
+                        <p>Цена: <strong>{{ product.sell_price }} ₽</strong></p>
+                        <h5>{{ product.name }}</h5>
+                        <p>{{ product.description }}</p>
+                        <a href="#" class="btn btn-dark add-to-cart" data-product-id="{{ product.id }}">
+                            {% csrf_token %}
+                            Добавить в корзину
+                        </a>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключение Bootstrap JS -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    {% endblock %}
+</body>
+</html>
